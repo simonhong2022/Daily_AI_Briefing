@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Morning Briefing — May 7, 2026</title>
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #1a1d27;
+  --surface2: #22263a;
+  --border: #2e3348;
+  --accent: #6c5ce7;
+  --accent2: #00cec9;
+  --accent3: #fd79a8;
+  --accent4: #fdcb6e;
+  --text: #e0e4f0;
+  --text-muted: #8890a8;
+  --green: #55efc4;
+  --red: #ff7675;
+  --orange: #e17055;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1a1d27 0%, #0f1117 60%, #1a0f2e 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 32px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #a29bfe, #00cec9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+.header-left .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 4px; }
+.header-right { text-align: right; }
+.date-badge {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.date-badge strong { color: var(--text); }
+
+/* Layout */
+.container { max-width: 1400px; margin: 0 auto; padding: 32px 24px; }
+.section { margin-bottom: 48px; }
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent2);
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::before { content: ''; display: inline-block; width: 4px; height: 18px; background: var(--accent); border-radius: 2px; }
+
+/* Arena Table */
+.arena-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 800px) { .arena-grid { grid-template-columns: 1fr; } }
+.arena-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.arena-card-header {
+  background: var(--surface2);
+  padding: 12px 18px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.arena-row {
+  display: flex;
+  align-items: center;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  transition: background 0.15s;
+}
+.arena-row:hover { background: var(--surface2); }
+.arena-row:last-child { border-bottom: none; }
+.rank-badge {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800;
+  flex-shrink: 0;
+}
+.rank-1 { background: linear-gradient(135deg, #fdcb6e, #e17055); color: #fff; }
+.rank-2 { background: linear-gradient(135deg, #b2bec3, #636e72); color: #fff; }
+.rank-3 { background: linear-gradient(135deg, #e17055, #c0392b); color: #fff; }
+.rank-4, .rank-5 { background: var(--surface2); border: 1px solid var(--border); color: var(--text-muted); }
+.model-name { flex: 1; font-size: 0.92rem; font-weight: 600; }
+.elo-score { font-family: 'Courier New', monospace; font-size: 0.9rem; color: var(--accent2); font-weight: 700; }
+.tag-new { background: rgba(0,206,201,0.15); color: var(--accent2); font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; font-weight: 700; border: 1px solid rgba(0,206,201,0.3); }
+.tag-king { background: rgba(253,203,110,0.15); color: var(--accent4); font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; font-weight: 700; border: 1px solid rgba(253,203,110,0.3); }
+.arena-source { padding: 8px 18px; font-size: 0.75rem; color: var(--text-muted); background: var(--surface2); border-top: 1px solid var(--border); }
+
+/* Top Stories */
+.stories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; }
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.story-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.story-card.featured { border-color: var(--accent); border-left: 4px solid var(--accent); }
+.story-tag {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px;
+  text-transform: uppercase; padding: 3px 8px; border-radius: 4px; margin-bottom: 10px; display: inline-block;
+}
+.tag-anthropic { background: rgba(108,92,231,0.2); color: #a29bfe; }
+.tag-openai { background: rgba(0,206,201,0.15); color: var(--accent2); }
+.tag-google { background: rgba(85,239,196,0.15); color: var(--green); }
+.tag-meta { background: rgba(253,121,168,0.15); color: var(--accent3); }
+.tag-nvidia { background: rgba(85,239,196,0.15); color: var(--green); }
+.tag-industry { background: rgba(253,203,110,0.15); color: var(--accent4); }
+.tag-korea { background: rgba(253,121,168,0.2); color: var(--accent3); }
+.tag-research { background: rgba(108,92,231,0.15); color: #a29bfe; }
+.tag-deeplearning { background: rgba(0,206,201,0.2); color: var(--accent2); }
+.story-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.story-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; }
+.story-link { font-size: 0.8rem; color: var(--accent2); }
+
+/* Company Grid */
+.company-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.company-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.company-card:hover { border-color: var(--accent2); }
+.company-header {
+  padding: 12px 18px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.company-logo {
+  width: 34px; height: 34px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; color: #fff;
+  flex-shrink: 0;
+}
+.logo-anthropic { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.logo-openai { background: linear-gradient(135deg, #00cec9, #55efc4); color: #0f1117; }
+.logo-google { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+.logo-meta { background: linear-gradient(135deg, #3498db, #2980b9); }
+.logo-deepseek { background: linear-gradient(135deg, #2d3436, #636e72); }
+.logo-nvidia { background: linear-gradient(135deg, #55efc4, #00b894); color: #0f1117; }
+.logo-xai { background: linear-gradient(135deg, #2d3436, #b2bec3); }
+.logo-mistral { background: linear-gradient(135deg, #fd79a8, #e84393); }
+.logo-upstage { background: linear-gradient(135deg, #6c5ce7, #fd79a8); }
+.logo-naver { background: linear-gradient(135deg, #00b894, #55efc4); color: #0f1117; }
+.company-name { font-weight: 700; font-size: 0.95rem; }
+.company-items { padding: 12px 18px; }
+.company-item { font-size: 0.85rem; color: var(--text-muted); padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
+.company-item:last-child { border-bottom: none; }
+.item-dot { color: var(--accent2); flex-shrink: 0; margin-top: 2px; }
+
+/* Leader Cards */
+.leaders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+.leader-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.leader-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.leader-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.leader-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 800; color: #fff; flex-shrink: 0;
+}
+.avatar-karpathy { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+.avatar-altman { background: linear-gradient(135deg, #00cec9, #0984e3); }
+.avatar-amodei { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+.avatar-pichai { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+.avatar-nadella { background: linear-gradient(135deg, #0078d4, #005a9e); }
+.avatar-musk { background: linear-gradient(135deg, #2d3436, #636e72); }
+.avatar-huang { background: linear-gradient(135deg, #55efc4, #00b894); color: #0f1117; }
+.avatar-lecun { background: linear-gradient(135deg, #3498db, #2980b9); }
+.avatar-hassabis { background: linear-gradient(135deg, #e84393, #fd79a8); }
+.avatar-wang { background: linear-gradient(135deg, #3498db, #2ecc71); }
+.avatar-ng { background: linear-gradient(135deg, #e17055, #fdcb6e); }
+.avatar-ha { background: linear-gradient(135deg, #00b894, #00cec9); }
+.avatar-kim { background: linear-gradient(135deg, #a29bfe, #fd79a8); }
+.leader-info .name { font-weight: 700; font-size: 1rem; }
+.leader-info .role { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+.leader-quote {
+  font-style: italic; font-size: 0.88rem; color: var(--text);
+  border-left: 3px solid var(--accent); padding-left: 12px;
+  margin: 12px 0; line-height: 1.5;
+}
+.leader-context { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px; }
+.leader-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.leader-link { font-size: 0.75rem; color: var(--accent2); background: rgba(0,206,201,0.08); padding: 3px 10px; border-radius: 4px; border: 1px solid rgba(0,206,201,0.2); }
+.alert-banner {
+  background: rgba(253,121,168,0.1); border: 1px solid rgba(253,121,168,0.3);
+  border-radius: 6px; padding: 8px 12px; margin-top: 10px;
+  font-size: 0.8rem; color: var(--accent3);
+}
+
+/* Events */
+.events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.event-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  transition: border-color 0.2s;
+}
+.event-card:hover { border-color: var(--accent2); }
+.event-date-block {
+  width: 70px; flex-shrink: 0;
+  background: var(--surface2);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px;
+  border-right: 1px solid var(--border);
+}
+.event-month { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; }
+.event-day { font-size: 1.6rem; font-weight: 800; color: var(--text); line-height: 1; }
+.event-body { padding: 12px 14px; flex: 1; }
+.event-name { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+.event-meta { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; }
+.event-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { font-size: 0.65rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-industry { background: rgba(108,92,231,0.2); color: #a29bfe; border: 1px solid rgba(108,92,231,0.3); }
+.badge-academic { background: rgba(0,206,201,0.15); color: var(--accent2); border: 1px solid rgba(0,206,201,0.3); }
+.badge-countdown { background: rgba(253,203,110,0.15); color: var(--accent4); border: 1px solid rgba(253,203,110,0.3); }
+.badge-past { background: rgba(99,110,114,0.15); color: var(--text-muted); border: 1px solid rgba(99,110,114,0.2); }
+.badge-soon { background: rgba(253,121,168,0.15); color: var(--accent3); border: 1px solid rgba(253,121,168,0.3); }
+.badge-now { background: rgba(85,239,196,0.15); color: var(--green); border: 1px solid rgba(85,239,196,0.3); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.6} }
+
+/* Research */
+.research-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.research-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.2s;
+}
+.research-card:hover { border-color: var(--accent); }
+.research-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.research-card p { font-size: 0.84rem; color: var(--text-muted); }
+.research-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.rtag { font-size: 0.68rem; background: var(--surface2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 4px; color: var(--text-muted); }
+
+/* Industry */
+.industry-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.industry-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  transition: border-color 0.2s;
+}
+.industry-card:hover { border-color: var(--accent2); }
+.industry-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+.industry-card p { font-size: 0.84rem; color: var(--text-muted); }
+.amount-badge { display: inline-block; background: rgba(85,239,196,0.15); color: var(--green); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; border: 1px solid rgba(85,239,196,0.25); }
+
+/* Quick Links */
+.links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.quick-link {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  color: var(--accent2);
+  display: block;
+  transition: background 0.15s;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.quick-link:hover { background: var(--surface2); }
+
+/* Footer */
+.footer { background: var(--surface); border-top: 1px solid var(--border); padding: 20px 40px; text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <h1>🌅 AI Morning Briefing</h1>
+    <div class="subtitle">Your daily intelligence briefing on LLMs, AI agents & the industry</div>
+  </div>
+  <div class="header-right">
+    <div class="date-badge">
+      <strong>Thursday, May 7, 2026</strong><br>
+      <span>Generated fresh today</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- LMSYS ARENA RANKINGS -->
+<div class="section">
+  <div class="section-title">LMSYS Chatbot Arena Rankings</div>
+  <div class="arena-grid">
+
+    <div class="arena-card">
+      <div class="arena-card-header">🏆 Top 5 Overall</div>
+      <div class="arena-row">
+        <div class="rank-badge rank-1">1</div>
+        <div class="model-name">Claude Opus 4.6</div>
+        <span class="tag-king">KING</span>
+        <div class="elo-score">1504</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-2">2</div>
+        <div class="model-name">Gemini 3.1 Pro Preview</div>
+        <span class="tag-new">NEW</span>
+        <div class="elo-score">1500</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-3">3</div>
+        <div class="model-name">Claude Opus 4.6 Thinking</div>
+        <div class="elo-score">1500</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-4">4</div>
+        <div class="model-name">GPT-5.5 Instant</div>
+        <div class="elo-score">1491</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-5">5</div>
+        <div class="model-name">Grok 4.3</div>
+        <span class="tag-new">↑</span>
+        <div class="elo-score">1478</div>
+      </div>
+      <div class="arena-source">Source: <a href="https://arena.ai/leaderboard/text" target="_blank">arena.ai/leaderboard</a> · Based on 6M+ user votes</div>
+    </div>
+
+    <div class="arena-card">
+      <div class="arena-card-header">💻 Top 5 Coding (SWE-bench)</div>
+      <div class="arena-row">
+        <div class="rank-badge rank-1">1</div>
+        <div class="model-name">Claude Opus 4.7</div>
+        <span class="tag-king">64.3%</span>
+        <div class="elo-score">SWE-Pro</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-2">2</div>
+        <div class="model-name">GPT-5.5</div>
+        <span class="tag-king">82.7%</span>
+        <div class="elo-score">Terminal</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-3">3</div>
+        <div class="model-name">GLM-5.1 (Zhipu)</div>
+        <span class="tag-new">★</span>
+        <div class="elo-score">58.4%</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-4">4</div>
+        <div class="model-name">DeepSeek V4 Flash</div>
+        <div class="elo-score">$0.14/M</div>
+      </div>
+      <div class="arena-row">
+        <div class="rank-badge rank-5">5</div>
+        <div class="model-name">Gemini 3.1 Flash</div>
+        <div class="elo-score">1462</div>
+      </div>
+      <div class="arena-source">No single #1 — GPT-5.5 leads Terminal-Bench 2.0, Claude Opus 4.7 leads SWE-bench Pro</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPANY TRACKER -->
+<div class="section">
+  <div class="section-title">Company Tracker</div>
+  <div class="company-grid">
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-anthropic">AN</div>
+        <div class="company-name">Anthropic</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>Claude Opus 4.7 launched — #1 on SWE-bench Pro (64.3%)</div>
+        <div class="company-item"><span class="item-dot">◆</span>10 pre-built financial AI agents for banks &amp; asset managers</div>
+        <div class="company-item"><span class="item-dot">◆</span>SpaceX Colossus 1 deal: 300+ MW compute for Pro/Max</div>
+        <div class="company-item"><span class="item-dot">◆</span>New AI services company with Blackstone &amp; Goldman Sachs</div>
+        <div class="company-item"><span class="item-dot">◆</span>Claude Code rate limits doubled for Pro/Max/Enterprise</div>
+        <div class="company-item"><span class="item-dot">◆</span>Consumer push: health, travel, recipes focus</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-openai">OAI</div>
+        <div class="company-name">OpenAI</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>GPT-5.5 Instant — smarter, clearer, personalized</div>
+        <div class="company-item"><span class="item-dot">◆</span>900M weekly active voice AI users at scale</div>
+        <div class="company-item"><span class="item-dot">◆</span>AWS Bedrock: GPT-5.5 &amp; 5.4 now on Amazon</div>
+        <div class="company-item"><span class="item-dot">◆</span>7th acquisition: Hiro's personal-finance agent</div>
+        <div class="company-item"><span class="item-dot">◆</span>Canada privacy investigation: trained ChatGPT illegally</div>
+        <div class="company-item"><span class="item-dot">◆</span>Elon Musk testified xAI used OpenAI models via distillation</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-google">GG</div>
+        <div class="company-name">Google / DeepMind</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>Gemini 3.1 Pro Preview — #2 on Arena (Elo 1500)</div>
+        <div class="company-item"><span class="item-dot">◆</span>Gemini 3.1 Flash TTS Preview launched</div>
+        <div class="company-item"><span class="item-dot">◆</span>Gemini Embedding 2 — GA on API &amp; Vertex AI</div>
+        <div class="company-item"><span class="item-dot">◆</span>Google I/O May 19-20: Gemini 4 preview expected</div>
+        <div class="company-item"><span class="item-dot">◆</span>Cloud Q1 2026: $20B+ revenue, +63% YoY</div>
+        <div class="company-item"><span class="item-dot">◆</span>Personal AI agent "Remy" in Gemini app in development</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-meta">META</div>
+        <div class="company-name">Meta</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>5 publishers sue Meta over Llama training data (piracy allegations)</div>
+        <div class="company-item"><span class="item-dot">◆</span>Zuckerberg "personally authorised" pirated data use — lawsuit</div>
+        <div class="company-item"><span class="item-dot">◆</span>Personal AI agent "Hatch" — internal testing by end of June</div>
+        <div class="company-item"><span class="item-dot">◆</span>llama.cpp adds Multi-Token Prediction (MTP) beta</div>
+        <div class="company-item"><span class="item-dot">◆</span>Alexandr Wang named Chief AI Officer of Meta Superintelligence Labs</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-deepseek">DS</div>
+        <div class="company-name">DeepSeek / Zhipu / Chinese Labs</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>DeepSeek V4 Flash: $0.14/M tokens, 1M context window</div>
+        <div class="company-item"><span class="item-dot">◆</span>GLM-5.1 (744B MoE): first open-weight to top SWE-bench Pro (58.4%)</div>
+        <div class="company-item"><span class="item-dot">◆</span>MiniMax M2.7 and Kimi K2.6 also released in 12-day window</div>
+        <div class="company-item"><span class="item-dot">◆</span>All trained on Huawei Ascend chips — zero NVIDIA hardware</div>
+        <div class="company-item"><span class="item-dot">◆</span>"Thinking with Visual Primitives" paper from DeepSeek-AI</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-nvidia">NV</div>
+        <div class="company-name">NVIDIA</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>Jensen Huang: "AI creates jobs, re-industrializes America"</div>
+        <div class="company-item"><span class="item-dot">◆</span>China market share dropped to zero (was &gt;90%)</div>
+        <div class="company-item"><span class="item-dot">◆</span>Q1 FY2027 revenue forecast: $78B midpoint (+77% YoY)</div>
+        <div class="company-item"><span class="item-dot">◆</span>Ising: new open-source quantum AI model announced</div>
+        <div class="company-item"><span class="item-dot">◆</span>SpaceX Terafab chip factory ($119B) — NVIDIA supply implications</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-xai">xAI</div>
+        <div class="company-name">xAI / Grok</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>Grok 4.3 launched — Musk claims "smartest AI ever"</div>
+        <div class="company-item"><span class="item-dot">◆</span>Musk testified xAI used OpenAI distillation to train Grok</div>
+        <div class="company-item"><span class="item-dot">◆</span>SpaceX Terafab: $55B-$119B chip factory in Texas planned</div>
+        <div class="company-item"><span class="item-dot">◆</span>Pentagon deal: Grok in classified systems</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-upstage">UP</div>
+        <div class="company-name">Upstage (Korea)</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>₩560B ($380.6M) government investment approved</div>
+        <div class="company-item"><span class="item-dot">◆</span>Due diligence for Daum (AXZ) acquisition underway</div>
+        <div class="company-item"><span class="item-dot">◆</span>Solar Pro 2: first Korean model recognized as frontier by Artificial Analysis</div>
+        <div class="company-item"><span class="item-dot">◆</span>Korea's first public-sector generative AI provider</div>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <div class="company-header">
+        <div class="company-logo logo-naver">NV</div>
+        <div class="company-name">NAVER / HyperCLOVA</div>
+      </div>
+      <div class="company-items">
+        <div class="company-item"><span class="item-dot">◆</span>AMD &amp; NAVER Cloud collaboration on Sovereign AI in Korea</div>
+        <div class="company-item"><span class="item-dot">◆</span>HyperCLOVA X to run on AMD GPU environment</div>
+        <div class="company-item"><span class="item-dot">◆</span>하정우 (Ha Jung-woo) appointed Senior Secretary for AI Future Strategy to Korean President</div>
+        <div class="company-item"><span class="item-dot">◆</span>2nd vLLM Korea Meetup 2026 held successfully</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AI LEADERS -->
+<div class="section">
+  <div class="section-title">AI Leaders &amp; Voices</div>
+  <div class="leaders-grid">
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-karpathy">AK</div>
+        <div class="leader-info">
+          <div class="name">Andrej Karpathy</div>
+          <div class="role">AI educator; ex-Tesla AI Director; ex-OpenAI</div>
+        </div>
+      </div>
+      <div class="leader-quote">"We are moving into Software 3.0, where software is programmed through prompts, context, agents, tools, memory, and verification."</div>
+      <div class="leader-context">Karpathy opened Sequoia AI Ascent 2026 with his framework distinguishing Software 1.0 (human code), 2.0 (neural networks), and 3.0 (prompts &amp; agents). He argued that "vibe coding" is just the entry point—the real unlock is agentic engineering where humans supervise rather than type.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://www.theaiopportunities.com/p/sequoia-ai-ascent-2026-andrej-karpathy" target="_blank">Sequoia AI Ascent Talk</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-altman">SA</div>
+        <div class="leader-info">
+          <div class="name">Sam Altman</div>
+          <div class="role">CEO, OpenAI</div>
+        </div>
+      </div>
+      <div class="leader-quote">"Concerns that AI will replace human jobs are overly pessimistic in the long run. Our goal is to build tools that augment and elevate human capabilities."</div>
+      <div class="leader-context">Altman pushed back against job-loss fears in early May, diverging from Amodei's more cautious stance. OpenAI's 900M weekly users and GPT-5.5 Instant launch underscored his "augment, not replace" message. He also defended the military AI deal despite criticism from Anthropic.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://www.gizmochina.com/2026/05/02/sam-altman-ai-jobs-future/" target="_blank">Gizmochina interview</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-amodei">DA</div>
+        <div class="leader-info">
+          <div class="name">Dario Amodei</div>
+          <div class="role">CEO, Anthropic</div>
+        </div>
+      </div>
+      <div class="leader-quote">"AI is about to wipe out half of all entry-level white-collar jobs. The $900 billion reason I keep talking about this is so we can prepare."</div>
+      <div class="leader-context">Amodei has maintained a consistently cautious stance on AI's employment impact throughout 2026, contrasting with Altman's optimism. Anthropic's new financial sector push with Opus 4.7 and the SpaceX compute deal reflect Amodei's ambition to make Claude the preferred enterprise model at the frontier.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://fortune.com/2026/05/05/anthropic-wall-street-financial-services-agents-jamie-dimon/" target="_blank">Fortune: Anthropic &amp; Wall Street</a>
+        <a class="leader-link" href="https://www.europesays.com/people/54954/" target="_blank">Jobs statement</a>
+      </div>
+      <div class="alert-banner">⚠ Feud with Altman continues: Amodei previously called OpenAI's Pentagon messaging "straight up lies" (March 2026)</div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-pichai">SP</div>
+        <div class="leader-info">
+          <div class="name">Sundar Pichai</div>
+          <div class="role">CEO, Google / Alphabet</div>
+        </div>
+      </div>
+      <div class="leader-quote">"Google Cloud crossed $20 billion in quarterly revenue—a 63% YoY jump—driven entirely by the AI infrastructure surge."</div>
+      <div class="leader-context">Pichai announced the Universal Commerce Protocol (UCP) at NRF 2026 for agentic e-commerce. Google I/O is May 19-20 with Gemini 4 previews expected. Pichai has been recognized by TIME100 Most Influential Companies 2026 for pushing Google to the AI frontier.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/cloud-next-2026-sundar-pichai/" target="_blank">Cloud Next recap</a>
+        <a class="leader-link" href="https://io.google/2026/" target="_blank">Google I/O 2026</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-nadella">SN</div>
+        <div class="leader-info">
+          <div class="name">Satya Nadella</div>
+          <div class="role">CEO, Microsoft</div>
+        </div>
+      </div>
+      <div class="leader-quote">"AI agents are the next operating layer for work. 78% of knowledge workers use them weekly—up from 12% in 2024."</div>
+      <div class="leader-context">Nadella will keynote Microsoft Build 2026 (June 2-3, San Francisco) focused on agentic AI infrastructure. Microsoft Agent 365 is now generally available. Nadella confirmed Microsoft is leveraging the revised OpenAI partnership even as exclusivity terms shift.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://build.microsoft.com/en-US/home" target="_blank">Microsoft Build 2026</a>
+        <a class="leader-link" href="https://www.microsoft.com/en-us/security/blog/2026/05/01/microsoft-agent-365-now-generally-available-expands-capabilities-and-integrations/" target="_blank">Agent 365 GA</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-musk">EM</div>
+        <div class="leader-info">
+          <div class="name">Elon Musk</div>
+          <div class="role">CEO, xAI &amp; Tesla; Owner, X</div>
+        </div>
+      </div>
+      <div class="leader-quote">"Grok 4.3 is the smartest AI in the world for legal analysis and financial contracts."</div>
+      <div class="leader-context">Musk testified in California federal court that xAI used OpenAI model distillation to train Grok—calling it "standard practice." He ranked AI providers: Anthropic #1, OpenAI #2, Google #3. SpaceX's proposed Terafab chip factory ($55B-$119B) in Texas aims to end NVIDIA dependency.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://techcrunch.com/2026/04/30/elon-musk-testifies-that-xai-trained-grok-on-openai-models/" target="_blank">TechCrunch: Musk testimony</a>
+        <a class="leader-link" href="https://techcrunch.com/2026/05/06/spacex-may-spend-up-to-119-billion-on-terafab-chip-factory-in-texas/" target="_blank">Terafab factory</a>
+      </div>
+      <div class="alert-banner">⚠ Musk admitted in court that xAI trained Grok using distillation of OpenAI models</div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-huang">JH</div>
+        <div class="leader-info">
+          <div class="name">Jensen Huang</div>
+          <div class="role">CEO, NVIDIA</div>
+        </div>
+      </div>
+      <div class="leader-quote">"AI creates jobs—you won't lose your job to AI, you'll lose it to a coworker who uses AI. AI is America's best opportunity to re-industrialize."</div>
+      <div class="leader-context">Huang spoke at the Milken Institute pushing back against "AI doomers." Despite China market share dropping to zero (was 90%+), NVIDIA projects $78B Q1 FY2027 revenue—up 77% YoY. He also announced Ising, an open-source quantum AI platform, at a quantum computing event.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://techcrunch.com/2026/05/04/as-workers-worry-about-ai-nvidias-jensen-huang-says-ai-is-creating-an-enormous-number-of-jobs/" target="_blank">TechCrunch: Huang on jobs</a>
+        <a class="leader-link" href="https://www.fool.com/investing/2026/05/03/jensen-huang-just-announced-something-big-heres-wh/" target="_blank">Motley Fool: Ising</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-lecun">YL</div>
+        <div class="leader-info">
+          <div class="name">Yann LeCun</div>
+          <div class="role">Founder, AMI; Former Meta Chief AI Scientist</div>
+        </div>
+      </div>
+      <div class="leader-quote">"The concept of 'general intelligence' as used today is complete BS. Truly smart systems must learn by watching and acting in the physical world."</div>
+      <div class="leader-context">LeCun continues his public campaign for world models (JEPA architecture) over LLMs, arguing that text-only models are fundamentally limited. His debate with Demis Hassabis over "general intelligence" definitions played out across social media. Fei-Fei Li's World Labs is building alongside JEPA, validating LeCun's world model thesis.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://wheremachinesthink.substack.com/p/the-case-for-world-models-part-i" target="_blank">World Models case</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-hassabis">DH</div>
+        <div class="leader-info">
+          <div class="name">Demis Hassabis</div>
+          <div class="role">CEO, Google DeepMind &amp; Isomorphic Labs</div>
+        </div>
+      </div>
+      <div class="leader-quote">"I assign a 50% probability to achieving artificial general intelligence by 2030—and the definition of AGI is what we're all actually arguing about."</div>
+      <div class="leader-context">Hassabis has been in an ongoing public disagreement with LeCun over the meaning of "general intelligence." His DeepMind team continues building agents that solve deep science problems. Gemini 3.1's strong Arena showing (Elo 1500) reflects DeepMind's model quality improvements under his leadership.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://globaladvisors.biz/2026/04/15/quote-demis-hassabis-google-deepmind-ceo/" target="_blank">Hassabis quotes</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-wang">AW</div>
+        <div class="leader-info">
+          <div class="name">Alexandr Wang</div>
+          <div class="role">Chief AI Officer, Meta Superintelligence Labs</div>
+        </div>
+      </div>
+      <div class="leader-quote">"The next phase of AI requires massive scale, sovereign compute, and the fastest path to superintelligence."</div>
+      <div class="leader-context">Wang was appointed Chief AI Officer of Meta's newly formed Superintelligence Labs, a significant strategic signal about Meta's ambitions beyond LLaMA. He previously founded Scale AI and brings deep expertise in AI data infrastructure critical for frontier model training.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://llm-stats.com/ai-news" target="_blank">Meta Superintelligence Labs</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-ng">AN</div>
+        <div class="leader-info">
+          <div class="name">Andrew Ng</div>
+          <div class="role">Founder, DeepLearning.AI; Stanford Professor</div>
+        </div>
+      </div>
+      <div class="leader-quote">"The ways we prompt AI in 2026 are fundamentally different from 2022. Coding agents are accelerating different types of software work to different degrees."</div>
+      <div class="leader-context">Ng's The Batch newsletter this week examines the evolution of prompting from ChatGPT to agentic systems. DeepLearning.AI continues releasing new courses on agentic engineering. Ng has been a consistent voice urging practitioners to think of AI agents as collaborative tools, not replacements.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://www.deeplearning.ai/the-batch/" target="_blank">The Batch Newsletter</a>
+        <a class="leader-link" href="https://www.andrewng.org/" target="_blank">andrewng.org</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-ha">HJW</div>
+        <div class="leader-info">
+          <div class="name">하정우 (Ha Jung-woo)</div>
+          <div class="role">Senior Secretary for AI Future Strategy, Korean President's Office</div>
+        </div>
+      </div>
+      <div class="leader-quote">"Korea must build sovereign AI infrastructure—not just consume frontier models from abroad."</div>
+      <div class="leader-context">Ha Jung-woo, who built HyperCLOVA X at Naver Cloud, has been appointed as the first-ever Senior Secretary for AI Future Strategy to South Korea's President. He now shapes national AI policy from the Blue House. Korea's $390M sovereign AI project and the AMD-NAVER collaboration reflect this strategic direction.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://cloudnews.tech/amd-and-naver-cloud-strengthen-the-race-for-sovereign-ai-in-korea/" target="_blank">AMD-NAVER AI Korea</a>
+      </div>
+    </div>
+
+    <div class="leader-card">
+      <div class="leader-header">
+        <div class="leader-avatar avatar-kim">SK</div>
+        <div class="leader-info">
+          <div class="name">김성훈 (Sung Kim)</div>
+          <div class="role">CEO, Upstage; Solar LLM</div>
+        </div>
+      </div>
+      <div class="leader-quote">"Solar Pro 2 is Korea's first model recognized internationally as a frontier model—we're proving Korean AI can compete globally."</div>
+      <div class="leader-context">Under Kim's leadership, Upstage secured ₩560B in government investment and began due diligence for the Daum acquisition to build Korea's best Korean-language LLM. AMD CEO Lisa Su met Kim in March to discuss semiconductor infrastructure. Upstage became Korea's first public-sector generative AI provider.</div>
+      <div class="leader-links">
+        <a class="leader-link" href="https://www.koreatimes.co.kr/economy/20260503/govt-to-inject-3806-mil-into-korean-ai-startup-upstage" target="_blank">Korea Times: Upstage funding</a>
+        <a class="leader-link" href="https://koreatechdesk.com/upstage-korea-first-public-generative-ai-provider" target="_blank">Public sector AI</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOP STORIES -->
+<div class="section">
+  <div class="section-title">Top Stories</div>
+  <div class="stories-grid">
+
+    <div class="story-card featured">
+      <span class="story-tag tag-anthropic">Anthropic</span>
+      <h3>Anthropic Deepens Wall Street Push with Opus 4.7 &amp; New AI Agents</h3>
+      <p>Anthropic launched Claude Opus 4.7—its most capable financial model—and a suite of 10 pre-built AI agents targeting investment banks, asset managers, and insurers. Simultaneously, Anthropic formed a new AI services company with Blackstone, Hellman &amp; Friedman, and Goldman Sachs. A SpaceX deal adds 300+ MW of compute at Colossus 1 for Pro/Max users.</p>
+      <a class="story-link" href="https://fortune.com/2026/05/05/anthropic-wall-street-financial-services-agents-jamie-dimon/" target="_blank">→ Fortune: Anthropic deepens Wall Street push</a>
+    </div>
+
+    <div class="story-card featured">
+      <span class="story-tag tag-deeplearning">DeepLearning.AI</span>
+      <h3>Andrew Ng's "The Batch": How Prompting Has Evolved Since 2022</h3>
+      <p>The Batch's latest issue from DeepLearning.AI explores how radically different prompting in 2026 is from the ChatGPT era. Andrew Ng examines how coding agents are accelerating different types of software work to different degrees, shifting developer workflows from typing to supervising. New courses on agentic engineering are also available.</p>
+      <a class="story-link" href="https://www.deeplearning.ai/the-batch/" target="_blank">→ DeepLearning.AI / The Batch</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-openai">OpenAI</span>
+      <h3>GPT-5.5 Instant Launches; OpenAI Hits 900M Weekly Users</h3>
+      <p>OpenAI launched GPT-5.5 Instant ("smarter, clearer, more personalized") and expanded its AWS Bedrock partnership to bring GPT-5.5 and GPT-5.4 under unified security controls. The company's voice AI now serves 900M weekly active users. OpenAI also made its 7th acquisition of 2026—Hiro's personal-finance agent team.</p>
+      <a class="story-link" href="https://openai.com/news/" target="_blank">→ OpenAI News</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-industry">Industry</span>
+      <h3>Chinese Labs' Open-Weight Coding Blitz: GLM-5.1, DeepSeek V4, Kimi K2.6</h3>
+      <p>Four Chinese labs released open-weight coding models within 12 days: Zhipu's GLM-5.1 (744B MoE, 58.4% SWE-bench), DeepSeek V4 Flash at $0.14/M tokens, MiniMax M2.7, and Moonshot's Kimi K2.6. GLM-5.1 was trained on 100,000 Huawei Ascend 910B chips—zero NVIDIA hardware—and briefly held the #1 SWE-bench Pro spot.</p>
+      <a class="story-link" href="https://www.scmp.com/tech/tech-trends/article/3343225/deepseek-boosts-ai-model-10-fold-token-addition-zhipu-ai-gears-glm-5-launch" target="_blank">→ SCMP: Chinese AI model race</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-korea">Korea</span>
+      <h3>Korea Invests ₩560B in Upstage; Daum Acquisition Due Diligence Begins</h3>
+      <p>South Korea's National Growth Fund approved a 560 billion won ($380.6M) investment in Upstage. Upstage also began due diligence to acquire Daum (AXZ), aiming to secure 30 years of Korean-language data to strengthen its Solar LLM. LG AI Research, SK Telecom, and Upstage all passed Stage 1 of Korea's Sovereign AI Foundation Model Project.</p>
+      <a class="story-link" href="https://www.koreatimes.co.kr/economy/20260503/govt-to-inject-3806-mil-into-korean-ai-startup-upstage" target="_blank">→ Korea Times: Government invests in Upstage</a>
+    </div>
+
+    <div class="story-card">
+      <span class="story-tag tag-meta">Meta / Legal</span>
+      <h3>Five Major Publishers Sue Meta Over Llama Training Data</h3>
+      <p>Hachette, Macmillan, McGraw Hill, Elsevier, and Cengage filed suit in Manhattan federal court alleging Meta trained Llama on "millions of pirated works." Bestselling author Scott Turow called it "one of the most massive infringements in history." Meta vowed to "fight aggressively," citing a prior fair-use win in 2025.</p>
+      <a class="story-link" href="https://www.washingtonpost.com/national-security/2026/05/05/publishers-sue-meta-ai-copyright/" target="_blank">→ Washington Post: Publishers vs. Meta</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESEARCH & PAPERS -->
+<div class="section">
+  <div class="section-title">Research &amp; Papers</div>
+  <div class="research-grid">
+
+    <div class="research-card">
+      <h4>Thinking with Visual Primitives — DeepSeek-AI</h4>
+      <p>DeepSeek introduces points and bounding boxes as fundamental "units of thought" for Multimodal LLMs, bridging the "Reference Gap" in complex visual reasoning tasks. Demonstrates strong gains on visual question answering and spatial reasoning benchmarks.</p>
+      <div class="research-tags">
+        <span class="rtag">Multimodal</span><span class="rtag">VQA</span><span class="rtag">DeepSeek</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <h4>Bayesian Agentic Orchestration — Position Paper</h4>
+      <p>"Agentic AI Orchestration Should be Bayes-consistent" argues the control layer of any agentic system must maintain calibrated beliefs over task-relevant latent quantities. The authors show that non-Bayes-consistent orchestration leads to systematic failure modes in tool-calling agents.</p>
+      <div class="research-tags">
+        <span class="rtag">Agents</span><span class="rtag">Bayesian</span><span class="rtag">arXiv</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <h4>OpenSeeker-v2 — Shanghai Jiao Tong University</h4>
+      <p>Achieves SOTA among 30B-scale search agents using only Supervised Fine-Tuning on a curated set of high-difficulty trajectories. Challenges the assumption that RL is necessary for strong search-agent performance at this scale.</p>
+      <div class="research-tags">
+        <span class="rtag">Search Agents</span><span class="rtag">SFT</span><span class="rtag">30B</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <h4>MolmoAct2 — Allen Institute for AI</h4>
+      <p>A fully open-source action reasoning model designed for real-world robot deployment. Combines language understanding with physical action planning, built collaboratively by AI2 and University of Washington. Pushes the frontier of deployable robotics AI.</p>
+      <div class="research-tags">
+        <span class="rtag">Robotics</span><span class="rtag">Open Source</span><span class="rtag">Action Models</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <h4>Replay Buffers for On-Policy RL Training — Meta &amp; NYU</h4>
+      <p>Demonstrates that strict on-policy sampling in RL training is suboptimal when generation cost is high. A well-designed replay buffer reduces inference compute by orders of magnitude without degrading final model performance—critical for efficient frontier model training.</p>
+      <div class="research-tags">
+        <span class="rtag">RL Training</span><span class="rtag">Efficiency</span><span class="rtag">Meta AI</span>
+      </div>
+    </div>
+
+    <div class="research-card">
+      <h4>Human Scientists Still Beat AI on Complex Tasks — Nature</h4>
+      <p>A Nature study found that human scientists outperform the best AI agents on genuinely complex, novel research tasks. While AI excels at known-category problems, human creative leaps in generating new hypotheses remain unmatched—a key argument in the LeCun vs. Hassabis debate on AGI timelines.</p>
+      <div class="research-tags">
+        <span class="rtag">Benchmarks</span><span class="rtag">AGI</span><span class="rtag">Nature</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- INDUSTRY & BUSINESS -->
+<div class="section">
+  <div class="section-title">Industry &amp; Business</div>
+  <div class="industry-grid">
+
+    <div class="industry-card">
+      <span class="amount-badge">$380.6M</span>
+      <h4>Korea National Growth Fund → Upstage</h4>
+      <p>Second-largest direct AI startup investment by Korean government. Funds will enhance Solar LLM and B2B AI solutions. Upstage is also pursuing acquisition of Daum portal operator AXZ for Korean-language training data.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">$1B</span>
+      <h4>Sierra (Bret Taylor) Raises Nearly $1B</h4>
+      <p>Bret Taylor's enterprise AI startup Sierra raised close to $1 billion just months after its last funding round, signaling massive investor appetite for enterprise AI agent platforms. Sierra builds AI agents for customer experience at scale.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">Policy</span>
+      <h4>Colorado AI Act — Effective June 30, 2026</h4>
+      <p>Colorado's landmark AI Act comes into force in weeks, placing substantial new responsibilities on AI developers and deployers around high-risk AI systems. Companies are rushing compliance reviews. The US Treasury also released a Financial Services AI Risk Management Framework.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">$20M</span>
+      <h4>Anthropic → $20M to Public First Action</h4>
+      <p>Anthropic contributed $20M to Public First Action, stating it agrees "not enough is being done to regulate AI" and that the technology carries "considerable risks." This positions Anthropic uniquely as a safety-focused lab actively funding AI governance lobbying ahead of 2026 midterms.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">ServiceNow</span>
+      <h4>Open MCP Agent Platform — HR Stack Integration</h4>
+      <p>ServiceNow launched an open MCP agent platform (May 5) positioning itself as the governance layer where every vendor's agent "comes to do real work"—with OAuth, audit trails, and a single control plane. 78% of knowledge workers now use AI agents weekly.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">Privacy</span>
+      <h4>OpenAI Violated Canadian Privacy Law in ChatGPT Training</h4>
+      <p>A joint investigation found OpenAI collected and used sensitive personal information without proper consent when training ChatGPT, violating Canadian privacy law. The ruling adds to global regulatory pressure on foundation model training data practices.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">$119B</span>
+      <h4>SpaceX Terafab: Vertically Integrated AI Chip Fab in Texas</h4>
+      <p>SpaceX may invest $55B–$119B in a "next-generation, vertically integrated semiconductor manufacturing facility" in Grimes County, Texas. The Terafab project aims to reduce dependency on NVIDIA and TSMC, with xAI as a primary beneficiary for Grok model training compute.</p>
+    </div>
+
+    <div class="industry-card">
+      <span class="amount-badge">AI Agents</span>
+      <h4>Yale CLEI Publishes Cross-Industry Agentic AI Governance Framework</h4>
+      <p>Prompted by Anthropic's Claude Mythos Preview capabilities, Yale's Chief Executive Leadership Institute released a cross-industry governance framework for agentic AI. Gartner warns: "Enterprise adoption of AI agents is outpacing governance policy maturity."</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUICK LINKS -->
+<div class="section">
+  <div class="section-title">Quick Links &amp; Sources</div>
+  <div class="links-grid">
+    <a class="quick-link" href="https://arena.ai/leaderboard/text" target="_blank">LM Arena Leaderboard</a>
+    <a class="quick-link" href="https://www.anthropic.com/news" target="_blank">Anthropic News</a>
+    <a class="quick-link" href="https://openai.com/news/" target="_blank">OpenAI News</a>
+    <a class="quick-link" href="https://deepmind.google/models/gemini/" target="_blank">Gemini Models</a>
+    <a class="quick-link" href="https://ai.meta.com/" target="_blank">Meta AI</a>
+    <a class="quick-link" href="https://www.deeplearning.ai/the-batch/" target="_blank">The Batch (DeepLearning.AI)</a>
+    <a class="quick-link" href="https://fortune.com/2026/05/05/anthropic-wall-street-financial-services-agents-jamie-dimon/" target="_blank">Fortune: Anthropic Wall Street</a>
+    <a class="quick-link" href="https://techcrunch.com/2026/04/30/elon-musk-testifies-that-xai-trained-grok-on-openai-models/" target="_blank">TechCrunch: Musk testimony</a>
+    <a class="quick-link" href="https://www.koreatimes.co.kr/economy/20260503/govt-to-inject-3806-mil-into-korean-ai-startup-upstage" target="_blank">Korea Times: Upstage funding</a>
+    <a class="quick-link" href="https://koreatechdesk.com/korea-sovereign-ai-upstage-lg-skt-national-ai-project" target="_blank">Korea Sovereign AI Project</a>
+    <a class="quick-link" href="https://www.washingtonpost.com/national-security/2026/05/05/publishers-sue-meta-ai-copyright/" target="_blank">WaPo: Publishers vs. Meta</a>
+    <a class="quick-link" href="https://techcrunch.com/2026/05/04/as-workers-worry-about-ai-nvidias-jensen-huang-says-ai-is-creating-an-enormous-number-of-jobs/" target="_blank">TechCrunch: Huang on jobs</a>
+    <a class="quick-link" href="https://www.scmp.com/tech/tech-trends/article/3343225/deepseek-boosts-ai-model-10-fold-token-addition-zhipu-ai-gears-glm-5-launch" target="_blank">SCMP: Chinese AI model race</a>
+    <a class="quick-link" href="https://techcrunch.com/2026/05/06/spacex-may-spend-up-to-119-billion-on-terafab-chip-factory-in-texas/" target="_blank">TechCrunch: SpaceX Terafab</a>
+    <a class="quick-link" href="https://io.google/2026/" target="_blank">Google I/O 2026</a>
+    <a class="quick-link" href="https://build.microsoft.com/en-US/home" target="_blank">Microsoft Build 2026</a>
+    <a class="quick-link" href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a>
+    <a class="quick-link" href="https://icml.cc/Conferences/2026" target="_blank">ICML 2026</a>
+    <a class="quick-link" href="https://www.nature.com/articles/d41586-026-01199-z" target="_blank">Nature: Humans vs. AI on research tasks</a>
+    <a class="quick-link" href="https://cloudnews.tech/amd-and-naver-cloud-strengthen-the-race-for-sovereign-ai-in-korea/" target="_blank">AMD-NAVER Korea Sovereign AI</a>
+    <a class="quick-link" href="https://press.airstreet.com/p/state-of-ai-may-2026" target="_blank">Air Street: State of AI May 2026</a>
+    <a class="quick-link" href="https://www.promptt.dev/blog/lmsys-chatbot-arena-leaderboard-2026" target="_blank">Arena Leaderboard 2026</a>
+  </div>
+</div>
+
+<!-- UPCOMING EVENTS -->
+<div class="section">
+  <div class="section-title">Upcoming Events &amp; Conferences</div>
+  <div class="events-grid">
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">MAY</div>
+        <div class="event-day">1</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://iclr.cc" target="_blank">ICLR 2026</a></div>
+        <div class="event-meta">May 1–5 · Brazil</div>
+        <div class="event-badges">
+          <span class="badge badge-academic">ACADEMIC</span>
+          <span class="badge badge-now">HAPPENING NOW</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">MAY</div>
+        <div class="event-day">19</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://io.google/2026/" target="_blank">Google I/O 2026</a></div>
+        <div class="event-meta">May 19–20 · Mountain View, CA</div>
+        <div class="event-badges">
+          <span class="badge badge-industry">INDUSTRY</span>
+          <span class="badge badge-soon">12 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">JUN</div>
+        <div class="event-day">2</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://build.microsoft.com/" target="_blank">Microsoft Build 2026</a></div>
+        <div class="event-meta">Jun 2–3 · San Francisco + Online</div>
+        <div class="event-badges">
+          <span class="badge badge-industry">INDUSTRY</span>
+          <span class="badge badge-countdown">26 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">JUN</div>
+        <div class="event-day">3</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://cvpr2026.thecvf.com/" target="_blank">CVPR 2026</a></div>
+        <div class="event-meta">Jun 3–7 · Denver, Colorado</div>
+        <div class="event-badges">
+          <span class="badge badge-academic">ACADEMIC</span>
+          <span class="badge badge-countdown">27 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">JUN</div>
+        <div class="event-day">8</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://developer.apple.com/wwdc26/" target="_blank">Apple WWDC 2026</a></div>
+        <div class="event-meta">Jun 8–11 · Cupertino, CA (Keynote June 8)</div>
+        <div class="event-badges">
+          <span class="badge badge-industry">INDUSTRY</span>
+          <span class="badge badge-countdown">32 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">JUL</div>
+        <div class="event-day">6</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://icml.cc/Conferences/2026" target="_blank">ICML 2026</a></div>
+        <div class="event-meta">Jul 6–11 · COEX Convention Center, Seoul</div>
+        <div class="event-badges">
+          <span class="badge badge-academic">ACADEMIC</span>
+          <span class="badge badge-countdown">60 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-date-block">
+        <div class="event-month">DEC</div>
+        <div class="event-day">6</div>
+      </div>
+      <div class="event-body">
+        <div class="event-name"><a href="https://neurips.cc/Conferences/2026" target="_blank">NeurIPS 2026</a></div>
+        <div class="event-meta">Dec 6–12 · Sydney / Atlanta / Paris</div>
+        <div class="event-badges">
+          <span class="badge badge-academic">ACADEMIC</span>
+          <span class="badge badge-countdown">213 DAYS</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<div class="footer">
+  AI Morning Briefing · May 7, 2026 · Generated by Claude for Simon · Sources verified from multiple outlets
+  <br>Coverage: Anthropic · OpenAI · Google · Meta · xAI · NVIDIA · DeepSeek · Zhipu · Upstage · Naver · Industry &amp; Regulatory
+</div>
+
+</body>
+</html>
